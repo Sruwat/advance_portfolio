@@ -54,6 +54,7 @@ export type ResearchProject = {
 };
 
 export const navItems = [
+  ['Work', 'work'],
   ['About', 'about'],
   ['Products', 'products'],
   ['AI Systems', 'systems'],
@@ -227,7 +228,7 @@ export const enterpriseSystems: CaseStudy[] = [
   Maintenance --> Future[Foundation for AI Automation]`,
   },
   {
-    title: 'Enterprise Document Intelligence Platform',
+    title: 'Data Intelligence System (DIS)',
     slug: 'document-intelligence',
     githubUrl: 'https://github.com/Sruwat',
     demoFile: 'public/videos/document-intelligence/document-demo.mp4',
@@ -341,8 +342,7 @@ export const enterpriseSystems: CaseStudy[] = [
 export const clientProjects = [
   {
     name: 'NXTMobility',
-    url: 'https://nxtmobility.com',
-    linkNote: 'External client link may be temporarily unavailable.',
+    url: 'https://nxtemobility.com',
     role: 'AI & Full Stack Software Developer / Tech Partner',
     problem: 'Mobility teams needed scalable web platforms, admin workflows, and business dashboards.',
     solution: 'Built APIs, dashboards, authentication, RBAC, payment flows, and deployment-ready web systems.',
@@ -369,7 +369,7 @@ export const clientProjects = [
   },
   {
     name: 'Iconica Globex',
-    url: 'https://iconicaglobex.com',
+    url: 'https://www.iconicaglobex.com',
     linkNote: 'External client link may be temporarily unavailable.',
     role: 'Web Platform Developer',
     problem: 'The business needed a credible digital presence and operational web foundation.',

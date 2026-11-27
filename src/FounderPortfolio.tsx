@@ -2,10 +2,11 @@
 
 import { Canvas, useFrame } from '@react-three/fiber';
 import gsap from 'gsap';
+import { MessagesSquare } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { CSSProperties, FormEvent, PointerEvent, ReactNode } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import * as THREE from 'three';
 import ceoBackground from '../assets/ceo.jpeg';
 import crmDashboard from '../assets/CRM/crm dashboard.png';
@@ -22,6 +23,8 @@ import hrmsHrDashboard from '../assets/HRMS/HR_dashboard.png';
 import hrmsLeavePortal from '../assets/HRMS/leave_apply_portal.png';
 import hrmsTaskCreation from '../assets/HRMS/Task_Creation.png';
 import hrmsTeamCommunication from '../assets/HRMS/teammate_communication.png';
+import disScreenshot from '../assets/showcase/dis.webp';
+import { WorkShowcase } from './WorkShowcase';
 import {
   agentUseCases,
   architectureGallery,
@@ -459,11 +462,14 @@ function AIAssistantDock() {
       <motion.button
         className="assistant-launcher"
         type="button"
+        aria-label="AI Assistant"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen((value) => !value)}
         whileHover={{ y: -3, scale: 1.03 }}
         whileTap={{ scale: 0.96 }}
       >
-        <span className="launcher-pulse" />
+        <span className="launcher-pulse" aria-hidden="true" />
+        <MessagesSquare className="assistant-launcher-icon" size={22} aria-hidden="true" />
         <strong>AI Assistant</strong>
         <small>Chatbot / Voice Bot</small>
       </motion.button>
@@ -824,37 +830,12 @@ function ProductPreviewVisual({ product }: { product: Product }) {
 
 function DocumentIntelligenceVisual() {
   return (
-    <div className="doc-intel-visual" aria-label="Document Intelligence interface preview">
-      <div className="doc-window-top">
-        <span />
-        <span />
-        <span />
-        <strong>Aiwana Workspace</strong>
-      </div>
-      <div className="doc-intel-grid">
-        <div className="doc-sidebar">
-          <b>Workspace</b>
-          <span>Contracts.pdf</span>
-          <span>Policy.md</span>
-          <span>Scanned pages</span>
-        </div>
-        <div className="doc-answer">
-          <small>Agentic RAG answer</small>
-          <strong>Citation-backed risk summary</strong>
-          <p>Evidence from text, tables, OCR, and visual artifacts is reranked before final synthesis.</p>
-          <div className="citation-row">
-            <span>p.12</span>
-            <span>clause</span>
-            <span>92% confidence</span>
-          </div>
-        </div>
-        <div className="doc-agent-trace">
-          {['Context', 'Retrieve', 'Plan', 'Verify'].map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
-      </div>
-    </div>
+    <ProductImagePreview
+      src={disScreenshot}
+      alt="Data Intelligence System workspace showing document modes and the evidence canvas"
+      title="DIS Workspace"
+      label="Product screenshot"
+    />
   );
 }
 
@@ -1677,9 +1658,18 @@ const credentialDocs = [
 export function FounderPortfolio() {
   const rootRef = useRef<HTMLDivElement>(null);
   const { projectId } = useParams();
+  const { hash, pathname } = useLocation();
   const selectedProduct = projectId ? products.find((product) => projectSlug(product.name) === projectId) : undefined;
   const selectedPersonalProject = projectId ? researchProjects.find((project) => personalProjectSlug(project) === projectId) : undefined;
   const selectedCaseStudy = projectId && !selectedPersonalProject ? enterpriseSystems.find((study) => study.slug && caseStudySlug(study) === projectId) : undefined;
+
+  useEffect(() => {
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    } else if (pathname.startsWith('/project/')) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [hash, pathname]);
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     rootRef.current?.style.setProperty('--cursor-x', `${event.clientX}px`);
@@ -1700,19 +1690,20 @@ export function FounderPortfolio() {
       <div className="cursor-spotlight" aria-hidden="true" />
       <div className="noise-layer" aria-hidden="true" />
       <header className="site-nav">
-        <a className="brand-mark" href="#home" aria-label="Go to hero">
+        <Link className="brand-mark" to="/#home" aria-label="Go to hero">
           <span>SNS</span>
           <small>Aiwana</small>
-        </a>
+        </Link>
         <nav>
-          <a href="#home">Hero</a>
+          <Link to="/#home">Hero</Link>
           {navItems.map(([label, id]) => (
-            <a key={id} href={`#${id}`}>
-              {label === 'Clients' ? 'Client Work' : label}
-            </a>
+            <Link key={id} to={`/#${id}`}>
+              {label}
+            </Link>
           ))}
-          <a href="#agents">Agents</a>
+          <Link to="/#agents">Agents</Link>
         </nav>
+        <Link className="work-mobile-link" to="/#work">Work</Link>
         <a className="nav-cta" href="mailto:shankranand332@gmail.com">
           Book AI Systems Call
         </a>
@@ -1751,8 +1742,8 @@ export function FounderPortfolio() {
                 <MagneticButton className="primary-button" href="mailto:shankranand332@gmail.com">
                   Book AI Systems Call
                 </MagneticButton>
-                <MagneticButton className="secondary-button" href="#systems">
-                  View Technical Case Studies
+                <MagneticButton className="secondary-button" href="#work">
+                  Explore Selected Work
                 </MagneticButton>
                 <MagneticButton className="ghost-button" href="#products">
                   Explore Aiwana Products
@@ -1774,6 +1765,8 @@ export function FounderPortfolio() {
             <HeroVisual />
           </div>
         </section>
+
+        <WorkShowcase />
 
         <AboutSection />
 
@@ -1848,9 +1841,9 @@ export function FounderPortfolio() {
           />
           <div className="client-link-strip" aria-label="Client project links">
             {[
-              ['NXTMobility', 'https://nxtmobility.com'],
+              ['NXTMobility', 'https://nxtemobility.com'],
               ['KWICK', 'https://kwick.in'],
-              ['Iconica Globex', 'https://iconicaglobex.com'],
+              ['Iconica Globex', 'https://www.iconicaglobex.com'],
               ['GoRidePE', 'https://goridepe.com'],
             ].map(([label, href]) => (
               <a href={href} target="_blank" rel="noreferrer" key={href}>

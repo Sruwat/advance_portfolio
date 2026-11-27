@@ -10,7 +10,7 @@ body {
   --cursor-x: 50vw;
   --cursor-y: 30vh;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   color: #e5eefb;
   background:
     linear-gradient(rgba(192, 132, 252, 0.035) 1px, transparent 1px),
@@ -2781,6 +2781,10 @@ body {
   font-size: 11px;
 }
 
+.assistant-launcher-icon {
+  display: none;
+}
+
 .launcher-pulse {
   position: absolute;
   left: 16px;
@@ -3362,9 +3366,19 @@ body {
 
   .assistant-launcher {
     min-width: 0;
-    width: fit-content;
+    width: 48px;
+    height: 48px;
     margin-left: auto;
-    padding-right: 16px;
+    place-items: center;
+    padding: 0;
+  }
+
+  .assistant-launcher :is(.launcher-pulse, strong, small) {
+    display: none;
+  }
+
+  .assistant-launcher-icon {
+    display: block;
   }
 
   .assistant-panel {
